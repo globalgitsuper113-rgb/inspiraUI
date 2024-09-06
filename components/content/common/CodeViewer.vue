@@ -1,19 +1,16 @@
 <template>
-  <div
-    :icon="icon"
-    :class="cn('relative flex max-h-[32rem]', $props.class)"
+  <ProsePre
+    :class="cn('overflow-auto max-h-[32rem]', $props.class)"
     :code="rawString"
+    v-bind="props"
   >
-    <CodeCopy class="absolute top-0 right-0" :code="rawString" />
-    <div class="overflow-auto">
-      <span class="text-sm" v-html="codeHtml"></span>
-    </div>
-  </div>
+    <span class="text-sm" v-html="codeHtml"></span>
+  </ProsePre>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
-import { codeToHtml } from "shiki";
+import { codeToHtml, type BuiltinLanguage } from "shiki";
 import { MagicString } from "vue/compiler-sfc";
 import { cn } from "~/lib/utils";
 
@@ -24,11 +21,23 @@ const props = defineProps({
   componentName: String,
   id: String,
   type: String,
-  icon: {
-    type: String,
-    default: "lucide:square-terminal",
-  },
   class: String,
+  language: {
+    type: String as PropType<BuiltinLanguage>,
+    default: null,
+  },
+  filename: {
+    type: String,
+    default: null,
+  },
+  inGroup: {
+    type: Boolean,
+    default: false,
+  },
+  highlights: {
+    type: Array as () => number[],
+    default: () => [],
+  },
 });
 
 // Create a map of all possible components using import.meta.glob
@@ -111,7 +120,7 @@ async function convertCodeToHtml(code: string) {
     },
   });
 
-  return html.replace("shiki", "shiki py-2 leading-[0.25rem]");
+  return html.replace("shiki", "shiki py-2 leading-[0.4rem]");
 
   // return html;
 }
