@@ -3,6 +3,7 @@
     <DockIcon>
       <GitHubIcon />
     </DockIcon>
+    <DockSeparator />
     <DockIcon>
       <GoogleDriveIcon />
     </DockIcon>
