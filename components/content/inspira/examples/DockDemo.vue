@@ -6,6 +6,7 @@
         class="size-full"
       />
     </DockIcon>
+    <DockSeparator />
     <DockIcon>
       <Icon
         name="logos:google-drive"
